@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dunlow Manager</title>
+<meta name="claude:search" content="Information site for Dunlow Manager, the Discord bot for the State of Dunlow roleplay community. Shows live bot status, what the bot does, every command and which staff rank can use it, plus the terms of service and privacy policy. Dark slate page with green accents, like a bot documentation or status page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f8,#11151b);--panel:light-dark(#ffffff,#1a1f27);--row:light-dark(#eef1f4,#1e242d);--ink:light-dark(#141820,#eef1f5);--sub:light-dark(#566170,#9aa4b2);--line:light-dark(#dfe4ea,#2a313c);--green:light-dark(#3f7d22,#7fb65a);--gold:light-dark(#a6750c,#e3b552);--red:light-dark(#b3261e,#ef6b5f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0 0 .5em}h2{font-size:30px;font-weight:800}h3{font-size:18px;font-weight:700}
+a{color:var(--green)}p{margin:0 0 1em;max-width:68ch}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:14px;background:var(--row);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--sub);font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--sub);font-size:12px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:18px;align-items:center;height:60px;overflow-x:auto;white-space:nowrap}
+nav b{font-weight:800;margin-right:auto}nav a,nav b{flex:none}nav a{color:var(--sub);text-decoration:none;font-weight:600;font-size:15px}nav a:hover{color:var(--ink)}
+@media(max-width:900px){nav{position:static}}
+</style>
+<nav><div class="wrap"><b>Dunlow Manager</b><a href="#status">Status</a><a href="#features">Features</a><a href="#commands">Commands</a><a href="#permissions">Permissions</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a></div></nav>
+
+<style>
+.hero{padding:56px 0 48px;background:radial-gradient(1200px 400px at 80% 0%,color-mix(in srgb,var(--green) 18%,transparent),transparent)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.hero h1{font-size:52px;font-weight:800;letter-spacing:-.02em}
+.lede{font-size:19px;color:var(--sub)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.pill{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--sub);box-shadow:0 0 0 6px color-mix(in srgb,currentColor 0%,transparent)}
+.on .dot{background:var(--green);box-shadow:0 0 0 6px color-mix(in srgb,var(--green) 22%,transparent)}
+.off .dot{background:var(--red);box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 22%,transparent)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.facts div{background:var(--row);border-radius:12px;padding:12px 14px}.facts small{display:block;color:var(--sub);font-size:13px}.facts strong{font-size:17px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero h1{font-size:40px}}
+</style>
+<header class="hero" id="status"><div class="wrap">
+  <div>
+    <h1>Dunlow Manager</h1>
+    <p class="lede">The bot behind the State of Dunlow community. It carries your academy certifications into the game and runs moderation across Discord and every Dunlow Roblox game, with one shared record of every action.</p>
+  </div>
+  <div class="card" aria-live="polite">
+    <small style="display:block;color:var(--sub);font-weight:600;margin-bottom:6px">Bot status</small>
+    <div id="statusPill" class="pill"><span class="dot"></span><span id="statusText">Checking…</span></div>
+    <p id="statusNote" style="color:var(--sub);font-size:14px;margin:10px 0 0">Read live from the Dunlow State Registry Discord server.</p>
+    <div class="facts">
+      <div><small>Uptime goal</small><strong>24/7</strong></div>
+      <div><small>Crash recovery</small><strong>Automatic restart</strong></div>
+      <div><small>Hosting</small><strong>Google Cloud</strong></div>
+      <div><small>Games linked</small><strong>Moss County, Project Dunlow</strong></div>
+    </div>
+  </div>
+</div></header>
+
+<style>
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid3 .card p{color:var(--sub);margin:0}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:var(--green);background:color-mix(in srgb,var(--green) 14%,transparent);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+@media(max-width:820px){.grid3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="features"><div class="wrap">
+  <h2>What it does</h2>
+  <div class="grid3">
+    <div class="card"><span class="tag">Certifications</span><h3>Discord roles become in-game certs</h3><p>When staff give an academy or license role, the bot finds the member's Roblox account through Bloxlink and unlocks the matching teams and vehicles in game within seconds.</p></div>
+    <div class="card"><span class="tag">Moderation</span><h3>One system, both directions</h3><p>Moderators can warn, time out, kick and ban in Discord or in game, and act on a player in game from Discord, or on a member's Discord account from inside the game.</p></div>
+    <div class="card"><span class="tag">Records</span><h3>Every action, one log</h3><p>Each action gets a case ID and is written to a shared moderation sheet, with separate tabs for in-game and Discord actions. Bans apply to every Dunlow game at once.</p></div>
+  </div>
+</div></section>
+
+<style>
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.tabs button{font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--green);border-color:var(--green);color:#fff}
+.tabs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.who{font-size:13px;font-weight:700;white-space:nowrap}
+</style>
+<section id="commands"><div class="wrap">
+  <h2>Commands</h2>
+  <p style="color:var(--sub)">Lengths use <code>30m</code>, <code>2h</code>, <code>7d</code>, <code>2w</code> or <code>perm</code>. Every moderation action replies with a case ID such as <code>D-1A2B3C4D</code> (from Discord) or <code>G-1A2B3C4D</code> (from a game).</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="card" style="padding:6px 10px"><table class="stack"><thead><tr><th>Command</th><th>What it does</th><th>Who</th></tr></thead><tbody id="cmdRows"></tbody></table></div>
+</div></section>
+
+<style>
+.ladder{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.step b{font-size:16px}.step span{color:var(--sub)}
+.step.lead{border-color:var(--gold)}.step.lead b{color:var(--gold)}
+@media(max-width:600px){.step{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section id="permissions"><div class="wrap">
+  <h2>Permissions</h2>
+  <p style="color:var(--sub)">Each rank can do everything the ranks listed before it can, plus more. The same ladder applies in Discord and in game. Staff can't moderate anyone at or above their own rank.</p>
+  <div class="ladder" id="ladder"></div>
+  <div class="card" style="margin-top:16px"><h3>Bot administration</h3><p style="margin:0;color:var(--sub)">Only members with the <b>Automations Permissions</b> role in the Dunlow State Registry server can run staff bot commands such as <code>/syncall</code> or sync another member. Changes to the bot itself are made by management only.</p></div>
+</div></section>
+
+<style>
+.legal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.legal .card h3{margin-top:18px}.legal .card h3:first-of-type{margin-top:0}
+.legal p,.legal li{color:var(--sub);font-size:15px}.legal ul{padding-left:20px;margin:0 0 1em}
+@media(max-width:820px){.legal{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section><div class="wrap">
+  <p style="color:var(--sub);font-size:14px">Last updated December 26, 2026</p>
+  <div class="legal">
+    <div class="card" id="terms">
+      <h2>Terms of Service</h2>
+      <h3>Using the bot</h3>
+      <p>Dunlow Manager is provided for members of the State of Dunlow community. By using its commands or joining a server where it runs, you agree to these terms and to the community rules.</p>
+      <h3>Staff use</h3>
+      <p>Moderation and administration commands may only be used by staff with the matching rank, for legitimate moderation. Misusing them, sharing access, or trying to get around the permission system can lead to removal from staff and other action.</p>
+      <h3>No abuse</h3>
+      <p>Don't try to break, overload, exploit or reverse-engineer the bot, or use it to harass anyone.</p>
+      <h3>Availability</h3>
+      <p>The bot aims to run 24/7 but comes with no guarantee of uptime. Features may change or end at any time.</p>
+      <h3>Not affiliated</h3>
+      <p>Dunlow Manager is a community project. It isn't made, endorsed or supported by Discord, Roblox or Bloxlink.</p>
+      <h3>Changes</h3>
+      <p>These terms may be updated. Continuing to use the bot after an update means you accept the new terms.</p>
+    </div>
+    <div class="card" id="privacy">
+      <h2>Privacy Policy</h2>
+      <h3>What the bot uses</h3>
+      <ul>
+        <li>Your Discord user ID, server roles and display name</li>
+        <li>Your Roblox user ID and username, looked up through Bloxlink when you're verified</li>
+        <li>Your certification roles, saved to the game so they work in game</li>
+        <li>Moderation records: case ID, action, reason, length, the staff member involved, and the date</li>
+      </ul>
+      <h3>Why</h3>
+      <p>Only to sync certifications into the game, to carry out moderation, and to keep an accurate moderation history. The bot doesn't read message content, and nothing is sold or used for advertising.</p>
+      <h3>Who can see it</h3>
+      <p>Moderation records are kept in a private spreadsheet that only State of Dunlow management and moderation staff can open. Certification data is stored with the game on Roblox.</p>
+      <h3>How long</h3>
+      <p>Moderation records are kept for as long as they're needed to run the community safely. Certification data is updated whenever your roles change and removed if you lose the roles or leave the servers.</p>
+      <h3>Your choices</h3>
+      <p>To ask what's stored about you, or to have records corrected or removed, contact State of Dunlow management through a support ticket in the Discord server.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--sub);font-size:14px}
+</style>
+<footer><div class="wrap">Dunlow Manager · State of Dunlow community. Not affiliated with Discord, Roblox or Bloxlink.</div></footer>
+
+<script>
+{
+  const SERVER_ID = "1561510137686925424";
+  const BOT_NAME = "Dunlow Manager";
+  const pill = document.getElementById("statusPill");
+  const text = document.getElementById("statusText");
+  const note = document.getElementById("statusNote");
+
+  async function check() {
+    if (!/^\d{15,22}$/.test(SERVER_ID)) {
+      text.textContent = "Status unavailable";
+      note.textContent = "Live status shows once this page is set up with the server's ID.";
+      return;
+    }
+    try {
+      const r = await fetch(`https://discord.com/api/guilds/${SERVER_ID}/widget.json`, { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status);
+      const data = await r.json();
+      const bot = (data.members || []).find(m => (m.username || "").toLowerCase() === BOT_NAME.toLowerCase());
+      const online = bot && bot.status && bot.status !== "offline";
+      pill.className = "pill " + (online ? "on" : "off");
+      text.textContent = online ? "Online" : "Offline";
+      note.textContent = `Checked ${new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}. Updates every minute.`;
+    } catch (e) {
+      pill.className = "pill";
+      text.textContent = "Status unavailable";
+      note.textContent = "Couldn't reach Discord right now. Live status works on the public site.";
+    }
+  }
+  check();
+  setInterval(check, 60000);
+
+  const LV = ["Anyone", "Trial Moderator+", "Moderator+", "Senior Moderator+", "Head of Moderation+"];
+  const groups = {
+    "Everyone": [
+      ["/certs", "Show which certifications you'll carry into the game", 0],
+      ["/sync", "Re-send your own certifications to the game now", 0],
+    ],
+    "Discord moderation": [
+      ["/server warn", "Warn a member (sent to them by DM)", 1],
+      ["/server timeout", "Time out a member (up to 28 days)", 1],
+      ["/server untimeout", "Remove a timeout", 1],
+      ["/server kick", "Kick a member", 2],
+      ["/server ban", "Ban a member, timed or permanent", 3],
+      ["/server unban", "Lift a ban", 4],
+      ["/removewarn", "Mark any warning (Discord or game) as removed", 4],
+    ],
+    "Game moderation (from Discord)": [
+      ["/game warn", "Warn a Roblox player, shown in game now or when they next join", 1],
+      ["/game timeout", "Block a player from chatting in game", 1],
+      ["/game untimeout", "Let a player chat again", 1],
+      ["/game kick", "Kick a player from whichever server they're in", 2],
+      ["/game ban", "Ban a player from every Dunlow game, timed or permanent", 3],
+      ["/game unban", "Lift a ban in every Dunlow game", 4],
+    ],
+    "In game": [
+      [";warn player reason", "Give a logged warning", 1],
+      [";timeout player 30m reason", "Block chat for a time (also ;mute)", 1],
+      [";unmute player", "Let a player chat again", 1],
+      [";kick player reason", "Kick from the game", 2],
+      [";ban player 7d reason", "Ban from every Dunlow game (leave out the time for permanent)", 3],
+      [";unban player reason", "Lift a ban", 4],
+      [";removewarn G-1A2B3C4D reason", "Mark a warning as removed", 4],
+      [";dwarn ;dtimeout ;dkick ;dban ;dunban", "Do the same to the player's linked Discord account", 1],
+    ],
+    "Bot staff": [
+      ["/sync member:@someone", "Re-send another member's certifications", "Automations Permissions"],
+      ["/syncall", "Re-send certifications for everyone", "Automations Permissions"],
+    ],
+  };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const tabs = document.getElementById("tabs");
+  const rows = document.getElementById("cmdRows");
+  const names = Object.keys(groups);
+  function show(name) {
+    for (const b of tabs.children) b.setAttribute("aria-selected", b.dataset.g === name);
+    rows.innerHTML = groups[name].map(([c, d, l]) => `<tr><td><code>${esc(c)}</code></td><td>${esc(d)}</td><td class="who">${esc(typeof l === "number" ? LV[l] : l)}${name === "In game" && c.startsWith(";d") ? " (by action)" : ""}</td></tr>`).join("");
+  }
+  tabs.innerHTML = names.map(n => `<button role="tab" data-g="${esc(n)}">${esc(n)}</button>`).join("");
+  tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.g); });
+  tabs.addEventListener("keydown", e => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const i = names.indexOf(tabs.querySelector("[aria-selected=true]").dataset.g);
+    const n = names[(i + (e.key === "ArrowRight" ? 1 : names.length - 1)) % names.length];
+    show(n); tabs.querySelector(`[data-g="${n}"]`).focus();
+  });
+  show("Game moderation (from Discord)");
+
+  const ladder = [
+    ["Trial Moderator", "Warnings and timeouts", false],
+    ["Moderator", "Above, plus kicks", false],
+    ["Senior Moderator", "Above, plus timed and permanent bans", false],
+    ["Head of Moderation", "Above, plus unbans, removing warnings, and overruling lower ranks", true],
+    ["Community Management", "Full and final authority", true],
+  ];
+  document.getElementById("ladder").innerHTML = ladder.map(([r, d, lead]) => `<div class="step${lead ? " lead" : ""}"><b>${esc(r)}</b><span>${esc(d)}</span></div>`).join("");
+}
+</script>
+</body>
+</html>
